@@ -84,7 +84,7 @@ In PowerShell, from the project folder:
 & "C:\Dev\Godot\Godot_v4.7.2-stable_win64_console.exe" --headless --path . --script res://tests/run_tests.gd
 ```
 
-## Results on 2026-12-24
+## Results on 2026-12-24 (this file describes the project as it was at the end of Stage 1)
 
 - **Passed:** 29 of 29 automatic checks. Both screens were also opened in a real window on this PC, and a simulated
   click on Play opened the game screen.

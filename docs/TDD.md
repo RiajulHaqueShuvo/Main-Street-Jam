@@ -44,12 +44,13 @@ TrafficEscape/
 |   `-- ui/                 level_select, settings, complete_panel, hud
 |-- scripts/
 |   |-- core/               save_manager, audio_manager, scene_router
-|   |-- gameplay/           board_state, board_view, vehicle_view, game_controller, move_history
-|   |-- levels/             level_data, level_loader, level_validator, puzzle_solver, vehicle_catalog
+|   |-- gameplay/           board_state, board_view, vehicle_view, game_controller, move_history,
+|   |                       parking_grid, hint_marker, place_catalog, score_rules
+|   |-- levels/             level_data, vehicle_data, level_loader, level_validator, puzzle_solver, vehicle_catalog
 |   `-- ui/                 one script per screen, safe_area_container
-|-- data/levels/            level_001.json ... level_020.json
+|-- data/levels/            level_001.json ... level_030.json
 |-- assets/                 vehicles, backgrounds, sounds, fonts, theme (button and label styles)
-`-- tests/                  run_tests.gd and test files
+`-- tests/                  run_tests.gd, test_logic, test_levels, test_flow
 ```
 
 File names use `snake_case`. Class names use `PascalCase`.
@@ -57,26 +58,27 @@ File names use `snake_case`. Class names use `PascalCase`.
 ## 4. Scene hierarchy
 
 ```
-MainMenu (Control)
-|-- Background (ColorRect now, picture in Stage 9)
-`-- SafeArea (MarginContainer)      safe_area_container.gd
-    `-- Layout (VBoxContainer): Logo, PlayButton, LevelsButton, SettingsButton
+MainMenu (Control)                  main_menu.gd
+|-- Background                      street_background.gd (sky, shops, sidewalk)
+`-- SafeArea                        safe_area_container.gd
+    `-- Layout: Logo, PlayButton, LevelsButton, SettingsButton
 
 Game (Node2D)                       game_controller.gd
-|-- BackgroundLayer (CanvasLayer)   behind everything, always fills the screen
-|   `-- Background (ColorRect now, picture in Stage 9)
+|-- BackgroundLayer / Background    street_background.gd
 |-- Board (Node2D)                  board_view.gd
-|   |-- Grid (Node2D)               draws the cells
-|   |-- Vehicles (Node2D)           Vehicle scenes are added here at runtime
-|   `-- HintMarker (Node2D)
+|   |-- Grid                        parking_grid.gd
+|   |-- Vehicles                    vehicle scenes are added here at runtime
+|   |-- HintMarker / Hand           hint_marker.gd
+|   `-- Bubble                      the neighbor's line
 `-- UI (CanvasLayer)
-    |-- Hud (MarginContainer)       safe_area_container.gd
-    |-- CompletePanel (Control)
-    `-- PausePanel (Control)
+    |-- Hud                         hud.tscn, hud.gd
+    |-- PausePanel
+    `-- CompletePanel               complete_panel.tscn, complete_panel.gd
 
 Vehicle (Node2D)                    vehicle_view.gd
-|-- Shadow (Sprite2D)
 `-- Body (Sprite2D)
+
+LevelSelect, Settings (Control)     level_select.gd, settings.gd
 ```
 
 Vehicles have no input code. `BoardView` turns the finger position into a cell and asks `BoardState`
@@ -125,6 +127,8 @@ One JSON file per level:
   "exit": { "side": "right", "row": 2 },
   "target_id": "target",
   "optimal_moves": 3,
+  "difficulty": 9.51,
+  "neighbor_line": "My pie's getting cold!",
   "vehicles": [
     { "id": "target",  "type": "target_car", "column": 0, "row": 2, "orientation": "horizontal" },
     { "id": "truck_1", "type": "delivery_truck", "column": 3, "row": 0, "orientation": "vertical" },
@@ -136,8 +140,8 @@ One JSON file per level:
 `column` and `row` are the vehicle's leftmost or topmost cell. Length is not in the file, because the type
 already fixes it and two sources could disagree.
 
-This example was checked with a breadth-first solver on 2026-12-24. Its shortest solution is 3 moves:
-Taxi right 1, truck down 3, target right 4.
+This only shows the format. `difficulty` here is an example value. The shortest solution of this board is 3 moves:
+taxi right 1, truck down 3, target right 4.
 
 The validator rejects a level when:
 
@@ -155,14 +159,14 @@ Godot reads every JSON number as a decimal (3.0). The loader accepts only whole 
 The solver uses breadth-first search: try every board reachable in 1 move, then 2, and so on. The first
 win it finds is therefore a shortest solution. It remembers boards it has seen, so it always finishes.
 
-- **In tests:** proves each of the 20 levels can be solved and writes the verification report.
+- **In tests:** proves each of the 30 levels can be solved and writes the verification report.
 - **In the game:** solves from the current board and shows the first move.
 
 A solution stored in the level file was rejected for hints. It stops being correct as soon as the player
 makes a different move.
 
-Speed on a weak phone is unknown. Target: under 0.5 seconds. Stage 7 measures it on a device. If it is too
-slow, the search moves to a background thread and the button shows a short "thinking" state.
+The search runs on a background thread and the screen shows "Thinking...", so the game never freezes. The slowest
+level took about 0.2 seconds on the development PC. A weak phone will be slower. This is not measured yet.
 
 ## 8. Undo
 
@@ -194,10 +198,10 @@ which is acceptable for an offline game.
 
 ## 10. Assets and sound
 
-- **Vehicles:** original SVG drawings, imported by Godot as images. One drawing per type, plus color versions.
+- **Vehicles:** original drawings, saved as PNG images at 1.5 times the size on screen.
   Vertical vehicles are the same picture rotated.
 - **Font:** an Open Font License font from Google Fonts.
-- **Sound:** CC0 sounds, for example from Kenney or Freesound. Check the license on each file.
+- **Sound:** original sounds and music, created with code.
 - About 8 sounds are enough: button, slide, blocked, undo, hint, engine, win, coin. One quiet music track.
 - Every asset is recorded in `docs/ASSET_CREDITS.md`.
 
@@ -206,7 +210,7 @@ which is acceptable for an offline game.
 | Kind | Who | What |
 |---|---|---|
 | Logic tests | Claude, once Godot is installed on this PC | Board, validator, solver, undo and save. Run without opening the game window |
-| Level report | Claude | All 20 levels: valid, solvable, shortest solution |
+| Level report | Claude | All 30 levels: valid, solvable, shortest solution |
 | Play test in Godot | Owner | Each stage's checklist |
 | Phone test | Owner | Touch, screen shape, speed, pause and resume |
 | Closed test | At least 12 testers | Required by Google Play |
@@ -238,14 +242,19 @@ Nothing is redrawn or recalculated each frame unless a vehicle is moving.
 |---|---|---|
 | **Name conflict.** "Traffic Escape!" already exists (Fomo Games). "Rush Hour" is a trademark connected to ThinkFun/Ravensburger's traffic puzzle. Its exact current legal scope was not confirmed | High | Solved by the new name, Main Street Jam. Finish the trademark check in `NAME_RESEARCH.md` before the logo, icon and store page are made. This is not legal advice |
 | **Google Play closed test.** New personal accounts need at least 12 testers opted in for 14 days in a row before asking for production access | High | Open the account in week 1. Invite 15-20 people so a few can drop out. Start the test by 2027-01-31 |
-| **60-day date** | High | Leave ads and purchases out of 1.0. English only. Keep to 20 levels |
+| **60-day date** | High | Leave ads and purchases out of 1.0. English only. Keep to 30 levels |
 | Android export problems found late | High | Export an empty test build to a real phone at the end of Stage 1, not in Stage 10 |
 | Level design takes longer than coding | Medium | Start sketching levels during Stage 4. The solver gives quick feedback |
 | Many similar games, and the US is a crowded market. The budget cannot pay for a real ad campaign | High | Compete on level quality, polish and the small-town theme. Grow through short videos and a strong store page. Do not count on quick income |
 | Project folder is inside OneDrive, which may lock or duplicate Godot's cache files | Medium | Pause OneDrive while working, or move the folder to `C:\Dev\MainStreetJam` before Stage 1 |
 | Signing key is lost | Medium | Use Play App Signing and keep two private backups. Never put the key in Git |
-| Hint search slow on weak phones | Low | Measure in Stage 7, then use a background thread if needed |
-| Level files missing from the Android build | Low | Check in the Stage 6 phone test |
+| Hint search slow on weak phones | Low | Already runs in the background. Measure on a phone |
+| Level files missing from the Android build | Low | Checked: all 30 open from the exported files |
+
+## Screen layout
+
+`game_controller.gd` measures the space between the top rows and the bottom buttons. It then scales the shops and
+the board together, so the block of 1080 x 1346 units fits. This works from 3:4 tablets to 22:9 phones.
 
 ## 13. Budget
 

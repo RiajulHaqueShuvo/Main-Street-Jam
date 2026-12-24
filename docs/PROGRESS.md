@@ -2,38 +2,33 @@
 
 Last updated: 2026-12-24
 
-**Current state:** Stage 1 is built and its automatic tests pass. Waiting for the owner's test and approval. See `stages/STAGE_1.md`.
+**Current state:** the game is complete on the PC, with 30 levels. An Android test APK was built. It has not run on a phone yet.
 **Godot version:** 4.7.2 stable, in `C:\Dev\Godot`.
 
 ## Roadmap
 
-60 days from 2026-12-24 ends on 2027-02-22. The 14-day closed test takes up part of that, so the game must be
-ready for testers by 2027-01-31.
+60 days from 2026-12-24 ends on 2027-02-22.
 
-| Stage | Work | Target end | Status |
-|---|---|---|---|
-| 0 | Design documents | 2026-12-26 | Approved 2026-12-24 |
-| 1 | Project foundation | 2026-12-30 | Built, waiting for the owner's test |
-| 1b | First Android test export to a real phone | 2026-12-30 | Not started. Needs Android tools, export templates and a phone |
-| 2 | 6x6 grid and vehicle placement | 2027-01-02 | Not started |
-| 3 | Dragging and movement | 2027-01-05 | Not started |
-| 4 | Collision detection | 2027-01-08 | Not started |
-| 5 | Exit and victory | 2027-01-10 | Not started |
-| 6 | 20 levels and solver | 2027-01-17 | Not started |
-| 7 | Undo and hints | 2027-01-20 | Not started |
-| 8 | Save and progression | 2027-01-23 | Not started |
-| 9 | UI, art, sound, tutorial | 2027-01-29 | Not started |
-| 10a | Android QA, upload for closed test | 2027-01-31 | Not started |
-| 10b | Closed test (14 days) and fixes | 2027-02-14 | Not started |
-| 10c | Ask for production access, Google review, launch | 2027-02-22 | Not started |
+| Stage | Work | Status |
+|---|---|---|
+| 0-1 | Design, project foundation | Done |
+| 2-5 | Grid, dragging, collision, exit | Built, automatic tests pass |
+| 6 | 30 levels and solver | Built, automatic tests pass. Needs real players |
+| 7-8 | Undo, hints, saving | Built, automatic tests pass |
+| 9 | Screens, art, sound, tutorial | Built. The owner has not judged sound and look yet |
+| 10a | Android test APK | Built. Not run on a phone |
+| 10b | Phone test and fixes | Not started. Needs the owner's phone |
+| 10c | Signed AAB, store page, privacy policy | Not started |
+| 10d | Closed test: 12 testers, 14 days. Start by 2027-01-31 | Not started |
+| 10e | Production access, review, launch | Not started |
 
-The schedule has almost no spare time. Google's review time is outside our control. If a stage slips, cut polish
-before cutting testing.
+See `QA_REPORT.md` for what is tested and `RELEASE_CHECKLIST.md` for what is left.
 
 ## Owner's tasks
 
 - [x] Approve the design
-- [ ] Do the acceptance test in `stages/STAGE_1.md`
+- [ ] Play the game in Godot (F5), all 30 levels if possible
+- [ ] Install the test APK on a phone and follow `QA_REPORT.md`
 - [x] Choose the name: Main Street Jam
 - [ ] Finish the trademark check (see `NAME_RESEARCH.md`)
 - [x] Install Godot 4.7.2, standard build
@@ -47,7 +42,8 @@ before cutting testing.
 
 | Date | Decision | Status |
 |---|---|---|
-| 2026-12-24 | 6x6 grid, target car horizontal, exit on the right, 20 handmade levels, JSON level files | Set by owner |
+| 2026-12-24 | 6x6 grid, target car horizontal, exit on the right, JSON level files | Set by owner |
+| 2026-12-24 | 30 levels, each about 15% harder than the one before, first 5 gentle | Set by owner |
 | 2026-12-24 | Made for players in the United States, not Bangladesh-themed | Set by owner |
 | 2026-12-24 | Name: Main Street Jam. Theme: small American town | Set by owner |
 | 2026-12-24 | Exit always in row 2, any slide counts as one move | Approved |

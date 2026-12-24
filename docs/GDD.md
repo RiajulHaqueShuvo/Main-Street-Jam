@@ -30,7 +30,7 @@ There are no lives and no timer. The player cannot lose, only undo, restart or a
 - 6 columns and 6 rows.
 - A cell is written (column, row). Both count from 0. (0, 0) is the top-left cell.
 - Columns grow to the right and rows grow downward, the same as Godot's screen coordinates.
-- The exit is on the right side of row 2, the third row from the top, in all 20 levels.
+- The exit is on the right side of row 2, the third row from the top, in all 30 levels.
 
 ## 4. Vehicles
 
@@ -39,18 +39,19 @@ All vehicles are 1 cell wide.
 | Type | Length | Notes |
 |---|---|---|
 | Neighbor's car (target) | 2 | A red convertible. Always horizontal, always in row 2, always a bright color no other vehicle uses |
-| Car | 2 | Several colors |
+| Car | 2 | Blue, purple, white or pink |
 | Taxi | 2 | Yellow, with a roof sign |
 | Pickup | 2 | Open bed at the back |
 | School bus | 3 | Orange-yellow, rounded front |
-| Delivery truck | 3 | Plain box body |
+| Delivery truck | 3 | Blue cab, red stripe |
+| Moving truck | 3 | Green cab, green stripe |
 
 No real car brands, company logos or police badges.
 
 Types differ only in length and look. They all follow the same movement rules.
 
 **Places.** The background changes every 5 levels: diner corner (1-5), farmers market (6-10), town square
-(11-15), parade day (16-20). Only the picture and neighbor lines change, never the rules.
+(11-15), fall festival (16-20), winter lights (21-25), parade day (26-30). Only the picture and neighbor lines change, never the rules.
 
 ## 5. Movement rules
 
@@ -74,25 +75,34 @@ Types differ only in length and look. They all follow the same movement rules.
 
 | Stars | Moves used |
 |---|---|
-| 3 | Shortest solution, or up to 2 more |
-| 2 | Up to 1.5 times the shortest solution, rounded up |
+| 3 | Shortest solution plus 1, or plus 10% on long levels |
+| 2 | Shortest solution plus 3, or 1.5 times the shortest solution, whichever is more |
 | 1 | Any finish |
 
 The best matching row wins. Stars never block progress.
 
 ## 7. Difficulty
 
-Shortest solution length is a guide, not the whole truth. The owner and testers must also play each level.
+There are 30 levels. The first five are gentle. Every level is about 15% harder than the one before
+(measured steps: 13% to 19%).
 
-| Levels | Teaches or tests | Vehicles, with target | Shortest solution |
-|---|---|---|---|
-| 1-3 | Sliding, blocking, the exit | 2-4 | 2-4 moves |
-| 4-8 | Moving one vehicle to free another | 4-7 | 4-8 moves |
-| 9-14 | Longer chains | 6-10 | 8-14 moves |
-| 15-20 | Moves that first look wrong | 8-12 | 14-22 moves |
+**How difficulty is measured:** shortest solution x log2(boards that can be reached in fewer moves + 1). In words: how many
+moves are needed, multiplied by how confusing the choices are. `LEVEL_REPORT.md` lists every level.
 
-All 20 levels are designed by hand. The solver checks and measures them, it does not create them.
-Levels must not be copied from the Rush Hour board game or other apps.
+| Levels | Shortest solution |
+|---|---|
+| 1-5 | 2-3 moves |
+| 6-10 | 3-4 moves |
+| 11-15 | 4-6 moves |
+| 16-20 | 7-10 moves |
+| 21-25 | 12-21 moves |
+| 26-30 | 22-41 moves |
+
+This number is a computer's estimate. Real players must still confirm that the levels feel right.
+
+**How the levels were made:** starting layouts were drawn by hand. A tool then added, removed or replaced one vehicle at a time and
+measured each result, and picked the boards that fit the 15% steps. Boards were not made by random generation, and
+none were copied on purpose from another game. They have not been compared with other games' level lists.
 
 ## 8. Undo, hints, coins and unlocking
 
@@ -101,7 +111,7 @@ Levels must not be copied from the Rush Hour board game or other apps.
 - **Hint:** highlights one vehicle and shows where to move it. The player still makes the move.
   - The hint is worked out from the *current* board, so it is right even after the player has gone off the
     original solution.
-  - The first hint in each level is free. After that a hint costs 20 coins.
+  - The first hint in each level is free, once. After that a hint in that level costs 20 coins.
 - **Coins:** 10 for the first finish of a level, plus 5 for the first time 3 stars are reached.
 - **Unlocking:** finishing a level unlocks the next one.
 
@@ -110,7 +120,7 @@ Levels must not be copied from the Rush Hour board game or other apps.
 | Screen | Contents |
 |---|---|
 | Main menu | Logo, large Play button (continues the next level), Levels, Settings |
-| Level select | 20 buttons in 4 columns with number, stars and lock |
+| Level select | 30 buttons, one row of 5 for each place, with number, stars and lock |
 | Game | See below |
 | Complete | Stars, moves, coins earned, Next, Replay, Levels |
 | Settings | Sound, music, vibration, reset progress with confirmation, credits, privacy policy |
