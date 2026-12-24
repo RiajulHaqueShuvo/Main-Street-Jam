@@ -1,0 +1,40 @@
+; Engine configuration file.
+; It is best edited in the Godot editor: Project > Project Settings.
+
+config_version=5
+
+[application]
+
+config/name="Main Street Jam"
+config/description="A relaxing car puzzle on the Main Street of a small American town."
+config/version="0.1.0"
+run/main_scene="res://scenes/main_menu/main_menu.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+config/quit_on_go_back=false
+boot_splash/bg_color=Color(0.662745, 0.862745, 0.94902, 1)
+config/icon="res://icon.svg"
+
+[autoload]
+
+SceneRouter="*res://scripts/core/scene_router.gd"
+
+[display]
+
+window/size/viewport_width=1080
+window/size/viewport_height=1920
+window/size/window_width_override=432
+window/size/window_height_override=768
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=1
+
+[gui]
+
+theme/custom="res://assets/theme/main_theme.tres"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
+environment/defaults/default_clear_color=Color(0.662745, 0.862745, 0.94902, 1)

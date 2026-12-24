@@ -1,0 +1,69 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1_menu"]
+[ext_resource type="Script" path="res://scripts/ui/safe_area_container.gd" id="2_safe"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.662745, 0.862745, 0.94902, 1)
+
+[node name="SafeArea" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_safe")
+
+[node name="Layout" type="VBoxContainer" parent="SafeArea"]
+custom_minimum_size = Vector2(760, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 40
+
+[node name="Logo" type="Label" parent="SafeArea/Layout"]
+layout_mode = 2
+theme_type_variation = &"SignLabel"
+theme_override_font_sizes/font_size = 120
+text = "MAIN STREET
+JAM"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="SafeArea/Layout"]
+custom_minimum_size = Vector2(0, 160)
+layout_mode = 2
+
+[node name="PlayButton" type="Button" parent="SafeArea/Layout"]
+custom_minimum_size = Vector2(0, 220)
+layout_mode = 2
+theme_type_variation = &"PrimaryButton"
+text = "Play"
+
+[node name="LevelsButton" type="Button" parent="SafeArea/Layout"]
+custom_minimum_size = Vector2(0, 160)
+layout_mode = 2
+disabled = true
+text = "Levels"
+
+[node name="SettingsButton" type="Button" parent="SafeArea/Layout"]
+custom_minimum_size = Vector2(0, 160)
+layout_mode = 2
+disabled = true
+text = "Settings"
