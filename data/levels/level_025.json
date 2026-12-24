@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": 25,
+  "grid": {
+    "columns": 6,
+    "rows": 6
+  },
+  "exit": {
+    "side": "right",
+    "row": 2
+  },
+  "target_id": "target",
+  "optimal_moves": 21,
+  "difficulty": 226.72,
+  "neighbor_line": "Grandma's cookies are waiting!",
+  "vehicles": [
+    {"id": "target", "type": "target_car", "column": 0, "row": 2, "orientation": "horizontal"},
+    {"id": "taxi_1", "type": "taxi", "column": 0, "row": 3, "orientation": "vertical"},
+    {"id": "delivery_truck_1", "type": "delivery_truck", "column": 2, "row": 0, "orientation": "horizontal"},
+    {"id": "moving_truck_1", "type": "moving_truck", "column": 5, "row": 0, "orientation": "vertical"},
+    {"id": "car_purple_1", "type": "car_purple", "column": 2, "row": 1, "orientation": "vertical"},
+    {"id": "school_bus_1", "type": "school_bus", "column": 3, "row": 3, "orientation": "horizontal"},
+    {"id": "pickup_1", "type": "pickup", "column": 4, "row": 4, "orientation": "horizontal"},
+    {"id": "car_white_1", "type": "car_white", "column": 3, "row": 1, "orientation": "vertical"},
+    {"id": "car_pink_1", "type": "car_pink", "column": 2, "row": 4, "orientation": "horizontal"}
+  ]
+}

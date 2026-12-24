@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": 24,
+  "grid": {
+    "columns": 6,
+    "rows": 6
+  },
+  "exit": {
+    "side": "right",
+    "row": 2
+  },
+  "target_id": "target",
+  "optimal_moves": 17,
+  "difficulty": 198.86,
+  "neighbor_line": "I can see my breath. And no exit.",
+  "vehicles": [
+    {"id": "target", "type": "target_car", "column": 0, "row": 2, "orientation": "horizontal"},
+    {"id": "school_bus_1", "type": "school_bus", "column": 3, "row": 1, "orientation": "vertical"},
+    {"id": "car_blue_1", "type": "car_blue", "column": 4, "row": 0, "orientation": "horizontal"},
+    {"id": "taxi_1", "type": "taxi", "column": 1, "row": 4, "orientation": "vertical"},
+    {"id": "car_purple_1", "type": "car_purple", "column": 2, "row": 4, "orientation": "horizontal"},
+    {"id": "pickup_1", "type": "pickup", "column": 5, "row": 4, "orientation": "vertical"},
+    {"id": "car_white_1", "type": "car_white", "column": 5, "row": 1, "orientation": "vertical"},
+    {"id": "delivery_truck_1", "type": "delivery_truck", "column": 2, "row": 1, "orientation": "vertical"},
+    {"id": "car_pink_1", "type": "car_pink", "column": 4, "row": 2, "orientation": "vertical"}
+  ]
+}

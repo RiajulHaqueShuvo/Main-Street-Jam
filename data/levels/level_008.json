@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": 8,
+  "grid": {
+    "columns": 6,
+    "rows": 6
+  },
+  "exit": {
+    "side": "right",
+    "row": 2
+  },
+  "target_id": "target",
+  "optimal_moves": 3,
+  "difficulty": 21.29,
+  "neighbor_line": "My eggs are hatching back here!",
+  "vehicles": [
+    {"id": "target", "type": "target_car", "column": 0, "row": 2, "orientation": "horizontal"},
+    {"id": "car_purple_1", "type": "car_purple", "column": 1, "row": 0, "orientation": "horizontal"},
+    {"id": "moving_truck_1", "type": "moving_truck", "column": 4, "row": 3, "orientation": "vertical"},
+    {"id": "pickup_1", "type": "pickup", "column": 3, "row": 2, "orientation": "vertical"},
+    {"id": "school_bus_1", "type": "school_bus", "column": 0, "row": 4, "orientation": "horizontal"},
+    {"id": "car_white_1", "type": "car_white", "column": 5, "row": 2, "orientation": "vertical"}
+  ]
+}

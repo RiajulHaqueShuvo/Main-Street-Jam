@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": 3,
+  "grid": {
+    "columns": 6,
+    "rows": 6
+  },
+  "exit": {
+    "side": "right",
+    "row": 2
+  },
+  "target_id": "target",
+  "optimal_moves": 3,
+  "difficulty": 10.75,
+  "neighbor_line": "My coffee is still inside. Hurry!",
+  "vehicles": [
+    {"id": "target", "type": "target_car", "column": 0, "row": 2, "orientation": "horizontal"},
+    {"id": "school_bus_1", "type": "school_bus", "column": 2, "row": 0, "orientation": "vertical"},
+    {"id": "pickup_1", "type": "pickup", "column": 3, "row": 0, "orientation": "horizontal"},
+    {"id": "delivery_truck_1", "type": "delivery_truck", "column": 0, "row": 3, "orientation": "horizontal"}
+  ]
+}

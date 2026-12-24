@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "id": 15,
+  "grid": {
+    "columns": 6,
+    "rows": 6
+  },
+  "exit": {
+    "side": "right",
+    "row": 2
+  },
+  "target_id": "target",
+  "optimal_moves": 6,
+  "difficulty": 56.57,
+  "neighbor_line": "I parked here in 1998.",
+  "vehicles": [
+    {"id": "target", "type": "target_car", "column": 0, "row": 2, "orientation": "horizontal"},
+    {"id": "school_bus_1", "type": "school_bus", "column": 2, "row": 0, "orientation": "vertical"},
+    {"id": "pickup_1", "type": "pickup", "column": 3, "row": 0, "orientation": "horizontal"},
+    {"id": "car_white_1", "type": "car_white", "column": 1, "row": 4, "orientation": "horizontal"},
+    {"id": "delivery_truck_1", "type": "delivery_truck", "column": 5, "row": 1, "orientation": "vertical"},
+    {"id": "car_pink_1", "type": "car_pink", "column": 3, "row": 2, "orientation": "vertical"},
+    {"id": "moving_truck_1", "type": "moving_truck", "column": 0, "row": 3, "orientation": "vertical"}
+  ]
+}

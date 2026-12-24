@@ -1,0 +1,118 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/complete_panel.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/star_empty.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/ui/coin.png" id="3"]
+
+[node name="CompletePanel" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.1, 0.14, 0.18, 0.72)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Window" type="PanelContainer" parent="Center"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(860, 0)
+layout_mode = 2
+
+[node name="Rows" type="VBoxContainer" parent="Center/Window"]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="TitleLabel" type="Label" parent="Center/Window/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 72
+text = "Level 1 clear!"
+horizontal_alignment = 1
+
+[node name="StarRow" type="HBoxContainer" parent="Center/Window/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 24
+
+[node name="Star1" type="TextureRect" parent="Center/Window/Rows/StarRow"]
+custom_minimum_size = Vector2(180, 180)
+layout_mode = 2
+texture = ExtResource("2")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star2" type="TextureRect" parent="Center/Window/Rows/StarRow"]
+custom_minimum_size = Vector2(180, 180)
+layout_mode = 2
+texture = ExtResource("2")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star3" type="TextureRect" parent="Center/Window/Rows/StarRow"]
+custom_minimum_size = Vector2(180, 180)
+layout_mode = 2
+texture = ExtResource("2")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ResultLabel" type="Label" parent="Center/Window/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Moves 0"
+horizontal_alignment = 1
+
+[node name="EarnedRow" type="HBoxContainer" parent="Center/Window/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 16
+
+[node name="Coin" type="TextureRect" parent="Center/Window/Rows/EarnedRow"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="EarnedLabel" type="Label" parent="Center/Window/Rows/EarnedRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 52
+text = "+10"
+
+[node name="NextButton" type="Button" parent="Center/Window/Rows"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 180)
+layout_mode = 2
+theme_type_variation = &"PrimaryButton"
+text = "Next"
+
+[node name="ReplayButton" type="Button" parent="Center/Window/Rows"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+text = "Replay"
+
+[node name="LevelsButton" type="Button" parent="Center/Window/Rows"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+text = "Levels"

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "id": 6,
+  "grid": {
+    "columns": 6,
+    "rows": 6
+  },
+  "exit": {
+    "side": "right",
+    "row": 2
+  },
+  "target_id": "target",
+  "optimal_moves": 3,
+  "difficulty": 16.07,
+  "neighbor_line": "These tomatoes won't sell themselves.",
+  "vehicles": [
+    {"id": "target", "type": "target_car", "column": 0, "row": 2, "orientation": "horizontal"},
+    {"id": "car_blue_1", "type": "car_blue", "column": 1, "row": 0, "orientation": "horizontal"},
+    {"id": "taxi_1", "type": "taxi", "column": 3, "row": 0, "orientation": "horizontal"},
+    {"id": "school_bus_1", "type": "school_bus", "column": 2, "row": 2, "orientation": "vertical"},
+    {"id": "car_purple_1", "type": "car_purple", "column": 5, "row": 0, "orientation": "vertical"},
+    {"id": "delivery_truck_1", "type": "delivery_truck", "column": 3, "row": 4, "orientation": "horizontal"},
+    {"id": "pickup_1", "type": "pickup", "column": 2, "row": 5, "orientation": "horizontal"}
+  ]
+}

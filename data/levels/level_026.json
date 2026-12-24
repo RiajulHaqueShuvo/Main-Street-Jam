@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": 26,
+  "grid": {
+    "columns": 6,
+    "rows": 6
+  },
+  "exit": {
+    "side": "right",
+    "row": 2
+  },
+  "target_id": "target",
+  "optimal_moves": 22,
+  "difficulty": 265.12,
+  "neighbor_line": "I'm supposed to LEAD the parade!",
+  "vehicles": [
+    {"id": "target", "type": "target_car", "column": 1, "row": 2, "orientation": "horizontal"},
+    {"id": "car_purple_1", "type": "car_purple", "column": 1, "row": 4, "orientation": "vertical"},
+    {"id": "pickup_1", "type": "pickup", "column": 0, "row": 3, "orientation": "horizontal"},
+    {"id": "moving_truck_1", "type": "moving_truck", "column": 2, "row": 3, "orientation": "vertical"},
+    {"id": "car_white_1", "type": "car_white", "column": 3, "row": 4, "orientation": "horizontal"},
+    {"id": "car_pink_1", "type": "car_pink", "column": 3, "row": 5, "orientation": "horizontal"},
+    {"id": "school_bus_1", "type": "school_bus", "column": 3, "row": 1, "orientation": "vertical"},
+    {"id": "delivery_truck_1", "type": "delivery_truck", "column": 4, "row": 1, "orientation": "vertical"},
+    {"id": "car_blue_1", "type": "car_blue", "column": 0, "row": 1, "orientation": "vertical"}
+  ]
+}

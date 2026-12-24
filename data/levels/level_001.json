@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": 1,
+  "grid": {
+    "columns": 6,
+    "rows": 6
+  },
+  "exit": {
+    "side": "right",
+    "row": 2
+  },
+  "target_id": "target",
+  "optimal_moves": 2,
+  "difficulty": 8,
+  "neighbor_line": "Morning! Just need to squeeze out.",
+  "vehicles": [
+    {"id": "target", "type": "target_car", "column": 0, "row": 2, "orientation": "horizontal"},
+    {"id": "delivery_truck_1", "type": "delivery_truck", "column": 3, "row": 0, "orientation": "vertical"},
+    {"id": "taxi_1", "type": "taxi", "column": 1, "row": 4, "orientation": "horizontal"},
+    {"id": "car_purple_1", "type": "car_purple", "column": 4, "row": 5, "orientation": "horizontal"},
+    {"id": "pickup_1", "type": "pickup", "column": 2, "row": 0, "orientation": "vertical"}
+  ]
+}
