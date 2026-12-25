@@ -11,5 +11,3 @@ build/
 export_credentials.cfg
 
 # Private notes. The GitHub repository is public.
-CLAUDE.md
-docs/NAME_RESEARCH.md
